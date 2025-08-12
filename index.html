@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VetCare - Clínica Veterinária</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.9), rgba(59, 130, 246, 0.8)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%2334d399" width="1200" height="600"/><circle fill="%23ffffff" opacity="0.1" cx="200" cy="150" r="80"/><circle fill="%23ffffff" opacity="0.1" cx="800" cy="300" r="120"/><circle fill="%23ffffff" opacity="0.1" cx="1000" cy="100" r="60"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+        
+        .team-card:hover img {
+            transform: scale(1.05);
+            transition: all 0.3s ease;
+        }
+        
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="font-sans scroll-smooth">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <i class="fas fa-paw text-green-500 text-2xl mr-2"></i>
+                    <span class="text-2xl font-bold text-gray-800">VetCare</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#home" class="text-gray-700 hover:text-green-500 px-3 py-2 rounded-md text-sm font-medium transition">Início</a>
+                        <a href="#about" class="text-gray-700 hover:text-green-500 px-3 py-2 rounded-md text-sm font-medium transition">Sobre</a>
+                        <a href="#services" class="text-gray-700 hover:text-green-500 px-3 py-2 rounded-md text-sm font-medium transition">Serviços</a>
+                        <a href="#team" class="text-gray-700 hover:text-green-500 px-3 py-2 rounded-md text-sm font-medium transition">Equipe</a>
+                        <a href="#appointment" class="text-gray-700 hover:text-green-500 px-3 py-2 rounded-md text-sm font-medium transition">Agendamento</a>
+                        <a href="#contact" class="text-gray-700 hover:text-green-500 px-3 py-2 rounded-md text-sm font-medium transition">Contato</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-green-500">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block text-gray-700 hover:text-green-500 px-3 py-2 rounded-md text-base font-medium">Início</a>
+                <a href="#about" class="block text-gray-700 hover:text-green-500 px-3 py-2 rounded-md text-base font-medium">Sobre</a>
+                <a href="#services" class="block text-gray-700 hover:text-green-500 px-3 py-2 rounded-md text-base font-medium">Serviços</a>
+                <a href="#team" class="block text-gray-700 hover:text-green-500 px-3 py-2 rounded-md text-base font-medium">Equipe</a>
+                <a href="#appointment" class="block text-gray-700 hover:text-green-500 px-3 py-2 rounded-md text-base font-medium">Agendamento</a>
+                <a href="#contact" class="block text-gray-700 hover:text-green-500 px-3 py-2 rounded-md text-base font-medium">Contato</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center justify-center text-white">
+        <div class="text-center px-4 max-w-4xl mx-auto">
+            <div class="mb-8">
+                <i class="fas fa-heart text-6xl mb-4 text-orange-300"></i>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 fade-in">
+                Cuidando com <span class="text-orange-300">Amor</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 fade-in">
+                Sua clínica veterinária de confiança há mais de 15 anos
+            </p>
+            <button onclick="document.getElementById('appointment').scrollIntoView({behavior: 'smooth'})" 
+                    class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 px-8 rounded-full text-lg transition transform hover:scale-105 fade-in">
+                <i class="fas fa-calendar-plus mr-2"></i>
+                Agende uma Consulta
+            </button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Sobre a VetCare</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Há mais de 15 anos cuidando da saúde e bem-estar dos seus pets com dedicação, carinho e tecnologia de ponta.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="text-center p-6 bg-white rounded-lg shadow-lg fade-in">
+                    <i class="fas fa-eye text-4xl text-green-500 mb-4"></i>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Nossa Visão</h3>
+                    <p class="text-gray-600">Ser referência em cuidados veterinários, promovendo a saúde e felicidade dos animais.</p>
+                </div>
+                <div class="text-center p-6 bg-white rounded-lg shadow-lg fade-in">
+                    <i class="fas fa-bullseye text-4xl text-blue-500 mb-4"></i>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Nossa Missão</h3>
+                    <p class="text-gray-600">Oferecer cuidados veterinários de excelência com amor, dedicação e tecnologia avançada.</p>
+                </div>
+                <div class="text-center p-6 bg-white rounded-lg shadow-lg fade-in">
+                    <i class="fas fa-heart text-4xl text-orange-500 mb-4"></i>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Nossos Valores</h3>
+                    <p class="text-gray-600">Compaixão, excelência, integridade e compromisso com o bem-estar animal.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Nossa Equipe</h2>
+                <p class="text-xl text-gray-600">Profissionais especializados e apaixonados pelo cuidado animal</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="team-card text-center bg-gray-50 rounded-lg p-6 fade-in">
+                    <div class="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden bg-gradient-to-br from-green-400 to-blue-500 flex items-center justify-center">
+                        <i class="fas fa-user-md text-4xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Dra. Maria Silva</h3>
+                    <p class="text-green-600 font-semibold mb-2">Veterinária Geral</p>
+                    <p class="text-gray-600 text-sm">15 anos de experiência em clínica geral e cirurgias de pequenos animais.</p>
+                </div>
+                
+                <div class="team-card text-center bg-gray-50 rounded-lg p-6 fade-in">
+                    <div class="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center">
+                        <i class="fas fa-user-md text-4xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Dr. João Santos</h3>
+                    <p class="text-blue-600 font-semibold mb-2">Cirurgião Veterinário</p>
+                    <p class="text-gray-600 text-sm">Especialista em cirurgias complexas e procedimentos ortopédicos.</p>
+                </div>
+                
+                <div class="team-card text-center bg-gray-50 rounded-lg p-6 fade-in">
+                    <div class="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden bg-gradient-to-br from-orange-400 to-red-500 flex items-center justify-center">
+                        <i class="fas fa-user-md text-4xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Dra. Ana Costa</h3>
+                    <p class="text-orange-600 font-semibold mb-2">Dermatologista Veterinária</p>
+                    <p class="text-gray-600 text-sm">Especializada em dermatologia e alergias em animais de estimação.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Nossos Serviços</h2>
+                <p class="text-xl text-gray-600">Cuidados completos para seu pet</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="service-card bg-white rounded-lg shadow-lg p-6 fade-in">
+                    <i class="fas fa-stethoscope text-4xl text-green-500 mb-4"></i>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Consultas Gerais</h3>
+                    <p class="text-gray-600">Exames de rotina, diagnósticos e acompanhamento da saúde do seu pet.</p>
+                </div>
+                
+                <div class="service-card bg-white rounded-lg shadow-lg p-6 fade-in">
+                    <i class="fas fa-syringe text-4xl text-blue-500 mb-4"></i>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Vacinação</h3>
+                    <p class="text-gray-600">Programa completo de vacinação para manter seu pet protegido.</p>
+                </div>
+                
+                <div class="service-card bg-white rounded-lg shadow-lg p-6 fade-in">
+                    <i class="fas fa-cut text-4xl text-orange-500 mb-4"></i>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Cirurgias</h3>
+                    <p class="text-gray-600">Procedimentos cirúrgicos com equipamentos modernos e equipe especializada.</p>
+                </div>
+                
+                <div class="service-card bg-white rounded-lg shadow-lg p-6 fade-in">
+                    <i class="fas fa-shower text-4xl text-purple-500 mb-4"></i>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Banho e Tosa</h3>
+                    <p class="text-gray-600">Serviços de higiene e estética para manter seu pet sempre bonito.</p>
+                </div>
+                
+                <div class="service-card bg-white rounded-lg shadow-lg p-6 fade-in">
+                    <i class="fas fa-ambulance text-4xl text-red-500 mb-4"></i>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Emergência 24h</h3>
+                    <p class="text-gray-600">Atendimento de urgência disponível 24 horas por dia.</p>
+                </div>
+                
+                <div class="service-card bg-white rounded-lg shadow-lg p-6 fade-in">
+                    <i class="fas fa-x-ray text-4xl text-indigo-500 mb-4"></i>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Exames</h3>
+                    <p class="text-gray-600">Laboratório completo e exames de imagem para diagnósticos precisos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Section -->
+    <section id="appointment" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Agende sua Consulta</h2>
+                <p class="text-xl text-gray-600">Preencha o formulário e entraremos em contato</p>
+            </div>
+            
+            <div class="bg-gray-50 rounded-lg p-8 fade-in">
+                <form id="appointment-form" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nome do Tutor</label>
+                            <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Telefone</label>
+                            <input type="tel" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Bairro</label>
+                            <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Cidade</label>
+                            <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nome do Pet</label>
+                            <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Espécie</label>
+                            <select required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                                <option value="">Selecione</option>
+                                <option value="cao">Cão</option>
+                                <option value="gato">Gato</option>
+                                <option value="ave">Ave</option>
+                                <option value="outro">Outro</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Raça</label>
+                            <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Idade</label>
+                            <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Peso (kg)</label>
+                            <input type="number" step="0.1" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Data Preferida</label>
+                            <input type="date" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Horário Preferido</label>
+                            <select required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                                <option value="">Selecione</option>
+                                <option value="08:00">08:00</option>
+                                <option value="09:00">09:00</option>
+                                <option value="10:00">10:00</option>
+                                <option value="11:00">11:00</option>
+                                <option value="14:00">14:00</option>
+                                <option value="15:00">15:00</option>
+                                <option value="16:00">16:00</option>
+                                <option value="17:00">17:00</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Motivo da Consulta</label>
+                        <textarea rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Descreva os sintomas ou motivo da consulta..."></textarea>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button type="submit" class="bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-8 rounded-lg text-lg transition transform hover:scale-105">
+                            <i class="fas fa-calendar-check mr-2"></i>
+                            Solicitar Agendamento
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Blog/Resources Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Dicas e Recursos</h2>
+                <p class="text-xl text-gray-600">Informações úteis para cuidar melhor do seu pet</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <article class="bg-gray-50 rounded-lg overflow-hidden shadow-lg fade-in">
+                    <div class="h-48 bg-gradient-to-br from-green-400 to-blue-500 flex items-center justify-center">
+                        <i class="fas fa-heart text-6xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Cuidados Básicos</h3>
+                        <p class="text-gray-600 mb-4">Aprenda os cuidados essenciais para manter seu pet saudável e feliz.</p>
+                        <button class="text-green-500 font-semibold hover:text-green-600">Ler mais →</button>
+                    </div>
+                </article>
+                
+                <article class="bg-gray-50 rounded-lg overflow-hidden shadow-lg fade-in">
+                    <div class="h-48 bg-gradient-to-br from-orange-400 to-red-500 flex items-center justify-center">
+                        <i class="fas fa-utensils text-6xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Alimentação Saudável</h3>
+                        <p class="text-gray-600 mb-4">Dicas de nutrição e alimentação adequada para cada fase da vida.</p>
+                        <button class="text-orange-500 font-semibold hover:text-orange-600">Ler mais →</button>
+                    </div>
+                </article>
+                
+                <article class="bg-gray-50 rounded-lg overflow-hidden shadow-lg fade-in">
+                    <div class="h-48 bg-gradient-to-br from-purple-400 to-pink-500 flex items-center justify-center">
+                        <i class="fas fa-shield-alt text-6xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Prevenção</h3>
+                        <p class="text-gray-600 mb-4">Como prevenir doenças e manter a saúde do seu pet em dia.</p>
+                        <button class="text-purple-500 font-semibold hover:text-purple-600">Ler mais →</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Entre em Contato</h2>
+                <p class="text-xl text-gray-600">Estamos aqui para ajudar você e seu pet</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="fade-in">
+                    <div class="space-y-8">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-map-marker-alt text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-800">Endereço</h3>
+                                <p class="text-gray-600">Rua das Flores, 123 - Centro<br>São Paulo, SP - CEP: 01234-567</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-phone text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-800">Telefone</h3>
+                                <p class="text-gray-600">(11) 1234-5678<br>(11) 98765-4321</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-envelope text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-800">E-mail</h3>
+                                <p class="text-gray-600">contato@vetcare.com.br<br>emergencia@vetcare.com.br</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-clock text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-800">Horário</h3>
+                                <p class="text-gray-600">Segunda a Sexta: 8h às 18h<br>Sábado: 8h às 12h<br>Emergência: 24h</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h3 class="font-bold text-gray-800 mb-4">Siga-nos nas redes sociais</h3>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white hover:bg-blue-700 transition">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-pink-600 rounded-full flex items-center justify-center text-white hover:bg-pink-700 transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center text-white hover:bg-green-700 transition">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-in">
+                    <form id="contact-form" class="bg-white rounded-lg p-8 shadow-lg">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Envie uma Mensagem</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nome</label>
+                                <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">E-mail</label>
+                                <input type="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Assunto</label>
+                                <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Mensagem</label>
+                                <textarea rows="4" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-lg transition">
+                                <i class="fas fa-paper-plane mr-2"></i>
+                                Enviar Mensagem
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-16 bg-gradient-to-r from-green-500 to-blue-600 text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="fade-in">
+                <h2 class="text-3xl font-bold mb-4">Receba nossas dicas por e-mail</h2>
+                <p class="text-xl mb-8">Cadastre-se em nossa newsletter e receba dicas de cuidados para seu pet</p>
+                <form id="newsletter-form" class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                    <input type="email" required placeholder="Seu e-mail" class="flex-1 px-4 py-3 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-white">
+                    <button type="submit" class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-6 rounded-lg transition">
+                        Cadastrar
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-paw text-green-500 text-2xl mr-2"></i>
+                        <span class="text-2xl font-bold">VetCare</span>
+                    </div>
+                    <p class="text-gray-400">Cuidando com amor dos seus pets há mais de 15 anos.</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Serviços</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Consultas</a></li>
+                        <li><a href="#" class="hover:text-white transition">Vacinação</a></li>
+                        <li><a href="#" class="hover:text-white transition">Cirurgias</a></li>
+                        <li><a href="#" class="hover:text-white transition">Emergência</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Links Úteis</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#about" class="hover:text-white transition">Sobre Nós</a></li>
+                        <li><a href="#team" class="hover:text-white transition">Equipe</a></li>
+                        <li><a href="#appointment" class="hover:text-white transition">Agendamento</a></li>
+                        <li><a href="#contact" class="hover:text-white transition">Contato</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Contato</h3>
+                    <div class="space-y-2 text-gray-400">
+                        <p><i class="fas fa-phone mr-2"></i>(11) 1234-5678</p>
+                        <p><i class="fas fa-envelope mr-2"></i>contato@vetcare.com.br</p>
+                        <p><i class="fas fa-map-marker-alt mr-2"></i>São Paulo, SP</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 VetCare - Clínica Veterinária. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Form submissions
+        document.getElementById('appointment-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Coletar dados do formulário
+            const formData = new FormData(this);
+            const tutorName = this.querySelector('input[type="text"]').value;
+            const phone = this.querySelector('input[type="tel"]').value;
+            const neighborhood = this.querySelectorAll('input[type="text"]')[1].value;
+            const city = this.querySelectorAll('input[type="text"]')[2].value;
+            const petName = this.querySelectorAll('input[type="text"]')[3].value;
+            const species = this.querySelector('select').value;
+            const breed = this.querySelectorAll('input[type="text"]')[4].value;
+            const age = this.querySelectorAll('input[type="text"]')[5].value;
+            const weight = this.querySelector('input[type="number"]').value;
+            const date = this.querySelector('input[type="date"]').value;
+            const time = this.querySelectorAll('select')[1].value;
+            const reason = this.querySelector('textarea').value;
+            
+            // Formatar mensagem para WhatsApp
+            let message = `🐾 *SOLICITAÇÃO DE AGENDAMENTO* 🐾\n\n`;
+            message += `👤 *Tutor:* ${tutorName}\n`;
+            message += `📱 *Telefone:* ${phone}\n`;
+            message += `📍 *Localização:* ${neighborhood}, ${city}\n\n`;
+            message += `🐕 *Pet:* ${petName}\n`;
+            message += `🔸 *Espécie:* ${species}\n`;
+            if (breed) message += `🔸 *Raça:* ${breed}\n`;
+            if (age) message += `🔸 *Idade:* ${age}\n`;
+            if (weight) message += `🔸 *Peso:* ${weight}kg\n\n`;
+            message += `📅 *Data preferida:* ${new Date(date).toLocaleDateString('pt-BR')}\n`;
+            message += `⏰ *Horário preferido:* ${time}\n\n`;
+            if (reason) message += `📝 *Motivo da consulta:*\n${reason}\n\n`;
+            message += `Aguardo confirmação! 🙏`;
+            
+            // Número do WhatsApp da clínica (substitua pelo número real)
+            const whatsappNumber = '5511987654321'; // Formato: código do país + DDD + número
+            
+            // Codificar mensagem para URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Abrir WhatsApp
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            window.open(whatsappURL, '_blank');
+            
+            // Mostrar confirmação
+            alert('Redirecionando para o WhatsApp! Complete o envio da mensagem por lá.');
+            this.reset();
+        });
+
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Mensagem enviada com sucesso! Responderemos em breve.');
+            this.reset();
+        });
+
+        document.getElementById('newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Cadastro realizado com sucesso! Você receberá nossas dicas por e-mail.');
+            this.reset();
+        });
+
+        // Set minimum date for appointment to today
+        const today = new Date().toISOString().split('T')[0];
+        document.querySelector('input[type="date"]').setAttribute('min', today);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96e1456996eae2ad',t:'MTc1NTAxNTMyMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
